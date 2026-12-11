@@ -145,6 +145,7 @@ jobs:
           else
             _extra_config+=("-DCPACK_BUNDLE_EXTRA_WINDOWS_DLLS=OFF")
           fi
+          echo "::group::Run configuration"
           cmake \
             -DCMAKE_BUILD_TYPE="Release" \
             -DCMAKE_INSTALL_PREFIX="${GITHUB_WORKSPACE}/usr" \
@@ -162,6 +163,10 @@ jobs:
             -DCREATE_PKGCONFIG_FILE=ON \
             ${{ matrix.external-cmake-flags }} \
             ..
+          echo "::endgroup::"
+          echo "::group::Configuration results"
+          cat CMakeCache.txt
+          echo "::endgroup::"
 
       - name: exclude build output from Windows Defender scanning
         shell: pwsh

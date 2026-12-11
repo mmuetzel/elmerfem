@@ -177,6 +177,7 @@ jobs:
           fi
           mkdir ${GITHUB_WORKSPACE}/build
           cd ${GITHUB_WORKSPACE}/build
+          echo "::group::Run configuration"
           cmake \
             -DCMAKE_BUILD_TYPE="Release" \
             -DCMAKE_INSTALL_PREFIX="${GITHUB_WORKSPACE}/usr" \
@@ -202,6 +203,10 @@ jobs:
             $([ "${{ matrix.mpi }}" == "with" ] && echo "-DWITH_MPI=ON -DMPI_TEST_MAXPROC=2 -DMPIEXEC_PREFLAGS=--allow-run-as-root" || echo "-DWITH_MPI=OFF") \
             $([ "${{ matrix.mpi }}" == "with" ] && echo "-DWITH_Trilinos=ON" || echo "-DWITH_Trilinos=OFF") \
             ..
+          echo "::endgroup::"
+          echo "::group::Configuration results"
+          cat CMakeCache.txt
+          echo "::endgroup::"
 
       - name: build
         run: |
