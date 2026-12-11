@@ -76,6 +76,7 @@ jobs:
         # thread), with -O3 inlining/scheduling changing the odds of hitting
         # the race window. Fixed; back to Release/-O3.
         run: |
+          export LDFLAGS="-L${HOMEBREW_PREFIX}/opt/libomp/lib -lomp"
           if [ "x${{ matrix.blas }}" == "xaccelerate" ]; then
             export VECLIBFORT_PREFIX=$(brew --prefix veclibfort)
           fi
@@ -98,6 +99,7 @@ jobs:
             -DOpenMP_C_FLAGS="-Xclang -fopenmp -I${HOMEBREW_PREFIX}/opt/libomp/include" \
             -DOpenMP_CXX_FLAGS="-Xclang -fopenmp -I${HOMEBREW_PREFIX}/opt/libomp/include" \
             -DOpenMP_Fortran_FLAGS="-fopenmp -I${HOMEBREW_PREFIX}/opt/libomp/include" \
+            -DOpenMP_ROOT="${HOMEBREW_PREFIX}/opt/libomp" \
             -DWITH_LUA=ON \
             -DWITH_MPI=ON \
             -DMPI_TEST_MAXPROC=2 \
